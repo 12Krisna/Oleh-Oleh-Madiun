@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pr-amber: #f59300;
+  --pr-amber-hover: #dc8200;
+  --pr-amber-soft: #fff5e4;
+  --pr-gold: #f5c518;
+  --pr-navy: #121c2b;
+  --pr-navy-deep: #0b121c;
+  --pr-navy-surface: #1a2638;
+  --pr-cream: #fdf6e9;
+  --pr-surface: #ffffff;
+  --pr-text: #18202c;
+  --pr-muted: #526071;
+  --pr-border: #e7dfd3;
+  --pr-success: #15803d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-amber-brand: var(--pr-amber);
+  --color-navy-brand: var(--pr-navy);
+  --color-cream-brand: var(--pr-cream);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--pr-surface);
+  color: var(--pr-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--pr-amber);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pr-amber);
+  outline-offset: 3px;
+}
+
+.bg-grid-pattern {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(18, 28, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 28, 43, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-hero-navy {
+  background: radial-gradient(circle at 88% 12%, rgba(245, 147, 0, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 10% 82%, rgba(245, 197, 24, 0.12) 0%, transparent 40%),
+    linear-gradient(160deg, #162234 0%, #121c2b 55%, #0c1420 100%);
+}
+
+.section-underline {
+  width: 56px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--pr-amber);
+  margin: 0.75rem auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
