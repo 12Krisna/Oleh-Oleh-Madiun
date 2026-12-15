@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import { CREATOR_PROFILE } from "@/data/caseStudy";
 import { OlehOlehBadge } from "./OlehOlehLogo";
@@ -70,6 +71,51 @@ export function CreatorFooter() {
                 </a>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dokumentasi User Test Section (bagian paling bawah sebelum footer) */}
+      <section className="bg-[#fdf6e9] pb-20 sm:pb-24">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#121c2b]">
+            Dokumentasi User Test
+          </h2>
+          <div className="section-underline" />
+          <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-[#526071]">
+            Dokumentasi responden saat menguji langsung prototipe katalog web Oleh-Oleh Madiun melalui perangkat seluler.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <figure className="overflow-hidden rounded-3xl border border-[#e7dfd3] bg-white shadow-sm">
+              <div className="relative aspect-[3/4] w-full">
+                <Image
+                  src="/user-test-1.jpg"
+                  alt="Responden user testing menunjukkan layar Beranda Oleh-Oleh Madiun di ponsel"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 420px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-5 py-4 text-sm font-medium text-[#526071]">
+                Pengujian tampilan Beranda Oleh-Oleh Madiun pada perangkat ponsel responden.
+              </figcaption>
+            </figure>
+
+            <figure className="overflow-hidden rounded-3xl border border-[#e7dfd3] bg-white shadow-sm">
+              <div className="relative aspect-[3/4] w-full">
+                <Image
+                  src="/user-test-2.jpg"
+                  alt="Responden user testing menelusuri direktori toko Oleh-Oleh Madiun di ponsel"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 420px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-5 py-4 text-sm font-medium text-[#526071]">
+                Sesi interaksi responden saat mengeksplorasi direktori toko dan detail produk.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
